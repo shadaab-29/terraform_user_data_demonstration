@@ -77,22 +77,22 @@ resource "aws_route_table_association" "public_assoc" {
 
 # EC2 instance with user_data (cloud-init)
 resource "aws_instance" "web_server" {
-  ami                    = "ami-0dee22c13ea7a9a67" # Amazon Linux 2 (ap-south-1) — confirm for your region
+  ami                    = "ami-0dee22c13ea7a9a67" # Amazon Linux 2 or Ubuntu AMI
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.public_subnet.id
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]
   key_name               = var.key_name
 
-  # user_data: cloud-init script that runs on first boot as root
+  # user_data runs once on first boot
   user_data = <<-EOF
-              #cloud-config
-              package_update: true
-              packages:
-                - nginx
-              runcmd:
-                - systemctl enable nginx
-                - systemctl start nginx
-                - bash -c 'echo "<h1>Hello from Terraform + user_data</h1>" > /usr/share/nginx/html/index.html'
+              #!/bin/bash
+              apt-get update -y
+              apt-get install nginx -y
+              systemctl enable nginx
+              systemctl start nginx
+
+              # Replace default Nginx index with your interactive HTML (from Terraform)
+              echo "${base64encode(file("index.html"))}" | base64 --decode > /var/www/html/index.html
               EOF
 
   tags = {
