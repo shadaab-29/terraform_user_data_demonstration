@@ -102,7 +102,7 @@ This project is intended for demonstration and learning purposes.
 
 
 ✨ Author
-Abdul Majid (shadaab-29)
+Sheikh Shadaab (shadaab-29)
 🔗 GitHub Repository
 
 🛡️ License
