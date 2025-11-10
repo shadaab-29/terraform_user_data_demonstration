@@ -70,10 +70,10 @@ resource "aws_route_table_association" "public_assoc" {
 }
 
 # Key pair (assumes you have ~/.ssh/id_rsa.pub in Codespace)
-resource "aws_key_pair" "default" {
-  key_name   = var.key_name
-  public_key = file("~/.ssh/id_rsa.pub")
-}
+#resource "aws_key_pair" "default" {
+ # key_name   = var.key_name
+  #public_key = file("~/.ssh/id_rsa.pub")
+#}
 
 # EC2 instance with user_data (cloud-init)
 resource "aws_instance" "web_server" {
@@ -81,7 +81,7 @@ resource "aws_instance" "web_server" {
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.public_subnet.id
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]
-  key_name               = aws_key_pair.default.key_name
+  key_name               = var.key_name
 
   # user_data: cloud-init script that runs on first boot as root
   user_data = <<-EOF
