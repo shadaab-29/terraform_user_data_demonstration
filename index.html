@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terraform + Nginx Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #222;
+    }
+    button {
+      background-color: #0078d7;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #005bb5;
+    }
+    p {
+      font-size: 1.1em;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello from Terraform + AWS + Nginx!</h1>
+  <button id="actionButton">Click Me!</button>
+  <p id="message"></p>
+
+  <script>
+    const btn = document.getElementById('actionButton');
+    const msg = document.getElementById('message');
+    btn.addEventListener('click', () => {
+      msg.innerHTML = "🎉 You just triggered a JavaScript event on a Terraform-provisioned EC2 instance!";
+    });
+  </script>
+</body>
+</html>
